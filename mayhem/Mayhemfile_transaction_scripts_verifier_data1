@@ -1,0 +1,11 @@
+# Mayhem target: ckb-script's transaction_scripts_verifier_data1 fuzzer (libFuzzer, built by
+# mayhem/build.sh via cargo-fuzz at /mayhem/transaction_scripts_verifier_data1). Drives
+# ckb_script::TransactionScriptsVerifier::verify. `target:` preserves the old fork name `data1`.
+project: savantenvs/ckb
+target: data1
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/data1/testsuite
+cmds:
+  - cmd: /mayhem/transaction_scripts_verifier_data1
+    libfuzzer: true
